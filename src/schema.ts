@@ -52,6 +52,37 @@ export const productChangelogs = pgTable('product_changelogs', {
 	index('productChangelogs_created_idx').on(productChangelogs.created)
 ])
 
+export const productDocCategories = pgTable('product_doc_categories', {
+	id: serial('id').primaryKey(),
+	productId: integer('productId').references(() => products.id).notNull(),
+
+	slug: varchar('slug', { length: 51 }).notNull(),
+	name: varchar('name', { length: 51 }).notNull(),
+	position: smallint('position').default(0).notNull(),
+
+	created: timestamp('created').default(sql`now()`).notNull(),
+	updated: timestamp('updated').default(sql`now()`).notNull()
+}, (productDocCategories) => [
+	uniqueIndex('productDocCategories_productId_slug_idx').on(productDocCategories.productId, productDocCategories.slug),
+	index('productDocCategories_productId_idx').on(productDocCategories.productId)
+])
+
+export const productDocPages = pgTable('product_doc_pages', {
+	id: serial('id').primaryKey(),
+	categoryId: integer('categoryId').references(() => productDocCategories.id).notNull(),
+
+	slug: varchar('slug', { length: 51 }).notNull(),
+	title: varchar('title', { length: 255 }).notNull(),
+	content: text('content').notNull(),
+	position: smallint('position').default(0).notNull(),
+
+	created: timestamp('created').default(sql`now()`).notNull(),
+	updated: timestamp('updated').default(sql`now()`).notNull()
+}, (productDocPages) => [
+	uniqueIndex('productDocPages_categoryId_slug_idx').on(productDocPages.categoryId, productDocPages.slug),
+	index('productDocPages_categoryId_idx').on(productDocPages.categoryId)
+])
+
 export const productLinks = pgTable('product_links', {
 	id: serial('id').primaryKey(),
 	productId: integer('productId').references(() => products.id).notNull(),

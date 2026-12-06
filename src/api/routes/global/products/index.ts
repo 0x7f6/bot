@@ -1,8 +1,9 @@
-import { globalAPIRouter } from "@/api"
+import { globalAPIRouter, operation } from "@/api"
 import { time } from "@rjweb/utils"
 
 export = new globalAPIRouter.Path('/')
 	.http('GET', '/', (http) => http
+		.document(operation('List products'))
 		.onRequest(async(ctr) => {
 			const products = await ctr["@"].cache.use('products', () => ctr["@"].database.select({
 					id: ctr["@"].database.schema.products.id,

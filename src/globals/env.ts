@@ -60,6 +60,7 @@ const infos = z.object({
 	SUPPORT_ROLE: z.string(),
 
 	PORT: z.string().transform((v) => parseInt(v)).optional(),
+	ADMIN_TOKEN: z.string().optional(),
 	ENCODING_SEQUENCE: z.string(),
 	LOG_LEVEL: z.union([ z.literal('none'), z.literal('info'), z.literal('debug') ])
 })

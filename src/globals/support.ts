@@ -135,6 +135,34 @@ const supportMatchers: {
 	return errorResolution?.content || null
 }
 
+/**
+ * Find condition entries that do not match an existing data point key or value
+*/ export async function findInvalidConditions(conditions: Record<string, string[]>): Promise<string[]> {
+	const dataPoints = await database.select({
+		key: database.schema.supportDataPoints.key,
+		possibleValues: database.schema.supportDataPoints.possibleValues
+	})
+		.from(database.schema.supportDataPoints)
+
+	const invalid: string[] = []
+	for (const [ key, values ] of Object.entries(conditions)) {
+		if (key === 'addon') {
+			invalid.push(...values.filter((value) => !/^\d+$/.test(value)).map((value) => `${key}=${value}`))
+			continue
+		}
+
+		const dataPoint = dataPoints.find((dataPoint) => dataPoint.key === key)
+		if (!dataPoint) {
+			invalid.push(key)
+			continue
+		}
+
+		invalid.push(...values.filter((value) => !dataPoint.possibleValues.includes(value)).map((value) => `${key}=${value}`))
+	}
+
+	return invalid
+}
+
 export const closingTickets = new Set<number>()
 
 const compactKeyMap = new Map<string, {
@@ -142,7 +170,7 @@ const compactKeyMap = new Map<string, {
 	questions: string[]
 }>()
 
-async function fill() {
+export async function fill() {
 	const dataPoints = await database.select({
 		id: database.schema.supportDataPoints.id,
 		key: database.schema.supportDataPoints.key,
@@ -153,6 +181,7 @@ async function fill() {
 		.from(database.schema.supportDataPoints)
 
 	supportDataPoints.length = 0
+	compactKeyMap.clear()
 	for (const dataPoint of dataPoints) {
 		compactKeyMap.set(dataPoint.key, {
 			id: dataPoint.id,

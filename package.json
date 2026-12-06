@@ -1,5 +1,5 @@
 {
-  "version": "1.18.0",
+  "version": "1.19.0",
   "license": "UNLICENSED",
   "scripts": {
     "build": "rm -rf lib && esbuild `find src \\( -name '*.ts' -o -name '*.tsx' \\)` --platform='node' --sourcemap --ignore-annotations --format='cjs' --target='es2022' --outdir='lib' && esbuild src/index.ts --platform='node' --sourcemap --ignore-annotations --format='cjs' --target='es2022' --outdir='lib' --banner:js='require(\"module-alias\").addAlias(\"@\", __dirname);'",
@@ -8,13 +8,13 @@
     "dev": "pnpm build && cd lib && NODE_ENV=development node --no-deprecation --enable-source-maps index && cd .."
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.1175.0",
+    "@aws-sdk/client-s3": "^3.1185.0",
     "@rjweb/runtime-node": "^1.1.4",
     "@rjweb/sentry": "^3.0.0",
     "@rjweb/utils": "^1.12.29",
     "@sentry/node": "^10.78.0",
     "ansi-colors": "^4.1.3",
-    "axios": "^1.21.1",
+    "axios": "^1.22.0",
     "discord-html-transcripts": "github:0x7d8/discord-html-transcripts#eb818bc",
     "discord.js": "^14.28.1",
     "drizzle-orm": "^0.45.4",
@@ -25,11 +25,11 @@
     "proxmox-api": "^1.1.1",
     "rjweb-server": "^9.10.0",
     "tesseract.js": "^7.0.0",
-    "undici": "^6.29.1",
+    "undici": "^6.29.2",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^24.19.2",
+    "@types/node": "^24.19.4",
     "@types/pg": "^8.23.1",
     "drizzle-kit": "^0.31.11",
     "esbuild": "^0.24.2",

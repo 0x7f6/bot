@@ -1,30 +1,14 @@
-import { globalAPIRouter } from "@/api"
+import { globalAPIRouter, operation } from "@/api"
 import { time } from "@rjweb/utils"
 import { desc, eq } from "drizzle-orm"
 
 export = new globalAPIRouter.Path('/')
 	.http('GET', '/', (http) => http
+		.document(operation('Get a product with providers and changelogs', { errors: [404] }))
 		.onRequest(async(ctr) => {
 			const product = ctr.params.get('product', '0')
-			const int = parseInt(product)
 
-			const [ data ] = await ctr["@"].cache.use(`product::${product}`, () => ctr["@"].database.select({
-					id: ctr["@"].database.schema.products.id,
-					identifier: ctr["@"].database.schema.products.identifier,
-					name: ctr["@"].database.schema.products.name,
-					version: ctr["@"].database.schema.products.version,
-					icon: ctr["@"].database.schema.products.icon,
-					banner: ctr["@"].database.schema.products.banner,
-					summary: ctr["@"].database.schema.products.summary
-				})
-					.from(ctr["@"].database.schema.products)
-					.where(isNaN(int)
-						? eq(ctr["@"].database.schema.products.identifier, product)
-						: eq(ctr["@"].database.schema.products.id, int)
-					)
-					.limit(1),
-				time(5).m()
-			)
+			const data = await ctr["@"].getProduct(product)
 
 			if (!data) return ctr.status(ctr.$status.NOT_FOUND).print({ success: false, errors: ['Product not found'] })
 

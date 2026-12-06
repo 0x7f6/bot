@@ -1,7 +1,8 @@
-import { globalAPIRouter } from "@/api"
+import { globalAPIRouter, operation } from "@/api"
 
 export = new globalAPIRouter.Path('/')
 	.http('GET', '/', (http) => http
+		.document(operation('Get API info'))
 		.onRequest((ctr) => {
 			return ctr.print({
 				success: true,
