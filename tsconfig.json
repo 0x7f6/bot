@@ -1,7 +1,6 @@
 {
   "compilerOptions": {
     "strict": true,
-    "baseUrl": ".",
     "module": "CommonJS",
     "lib": ["ES2023", "DOM"],
     "pretty": true,
@@ -11,13 +10,10 @@
     "esModuleInterop": true,
     "target": "ES2022",
     "outDir": "lib",
+    "rootDir": "src",
     "paths": {
-      "@/*": ["./src/*"],
-      "@translations/*": ["./translations/translations/*"]
+      "@/*": ["./src/*"]
     }
   },
-  "include": [
-    "src/**/*",
-    "translations/**/*"
-  ]
+  "include": ["src/**/*"]
 }

@@ -4,21 +4,24 @@
   "scripts": {
     "build": "rm -rf lib && esbuild `find src \\( -name '*.ts' -o -name '*.tsx' \\)` --platform='node' --sourcemap --ignore-annotations --format='cjs' --target='es2022' --outdir='lib' && esbuild src/index.ts --platform='node' --sourcemap --ignore-annotations --format='cjs' --target='es2022' --outdir='lib' --banner:js='require(\"module-alias\").addAlias(\"@\", __dirname);'",
     "kit": "drizzle-kit",
-    "lint": "tsc",
-    "dev": "pnpm build && cd lib && NODE_ENV=development node --no-deprecation --enable-source-maps index && cd .."
+    "lint": "oxlint --type-aware --deny-warnings src",
+    "dev": "pnpm build && cd lib && NODE_ENV=development node --no-deprecation --enable-source-maps index && cd ..",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1185.0",
     "@rjweb/runtime-node": "^1.1.4",
     "@rjweb/sentry": "^3.0.0",
     "@rjweb/utils": "^1.12.29",
-    "@sentry/node": "^10.78.0",
+    "@sentry/node": "^11.23.0",
     "ansi-colors": "^4.1.3",
     "axios": "^1.22.0",
     "discord-html-transcripts": "github:0x7d8/discord-html-transcripts#eb818bc",
     "discord.js": "^14.28.1",
     "drizzle-orm": "^0.45.4",
-    "ioredis": "^5.11.1",
+    "ioredis": "^6.1.1",
     "module-alias": "^2.3.5",
     "node-cron": "^4.6.0",
     "pg": "^8.23.1",
@@ -32,22 +35,15 @@
     "@types/node": "^24.19.4",
     "@types/pg": "^8.23.1",
     "drizzle-kit": "^0.31.11",
-    "esbuild": "^0.24.2",
-    "typescript": "^5.9.3"
+    "esbuild": "^0.28.2",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
+    "oxlint-tsgolint": "^7.0.2009",
+    "typescript": "^7.0.2"
   },
   "optionalDependencies": {
     "bufferutil": "^4.2.0",
     "utf-8-validate": "^6.1.0",
     "zlib-sync": "^0.1.10"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "bufferutil",
-      "esbuild",
-      "tesseract.js",
-      "utf-8-validate",
-      "zlib-sync",
-      "discord-html-transcripts"
-    ]
   }
 }
