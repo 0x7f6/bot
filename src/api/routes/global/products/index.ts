@@ -11,6 +11,7 @@ export = new globalAPIRouter.Path('/').http('GET', '/', (http) =>
             id: ctr['@'].database.schema.products.id,
             identifier: ctr['@'].database.schema.products.identifier,
             name: ctr['@'].database.schema.products.name,
+            software: ctr['@'].database.schema.products.software,
             version: ctr['@'].database.schema.products.version,
             icon: ctr['@'].database.schema.products.icon,
             banner: ctr['@'].database.schema.products.banner,

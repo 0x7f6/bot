@@ -56,6 +56,7 @@ export const server = new Server(
                 id: database.schema.products.id,
                 identifier: database.schema.products.identifier,
                 name: database.schema.products.name,
+                software: database.schema.products.software,
                 version: database.schema.products.version,
                 icon: database.schema.products.icon,
                 banner: database.schema.products.banner,
